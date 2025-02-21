@@ -1,0 +1,1 @@
+Welcome to the Krusty Krab B.O.S.S. (Business Operations and Service System) wiki!
