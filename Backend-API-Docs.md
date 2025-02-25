@@ -222,18 +222,15 @@ Creates a new user, logs them in as the current user, and returns the current us
     }
     ```
 ---
-# 🦀 The Krusty Krab B.O.S.S. Backend API Documentation
 
----
+## MENU ROUTES
 
-## **MENU ROUTES**
-
-### **Get All Menu Categories**
+### Get All Menu Categories
 
 Returns all menu categories available in the system.
 
-* **Require Authentication:** true  
-* **Request**
+* Require Authentication:** true  
+* Request
   * **Method:** `GET`
   * **Route path:** `/api/menu`
   * **Body:** none  
