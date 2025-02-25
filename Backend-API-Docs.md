@@ -1,4 +1,5 @@
-# 🦀 The Krusty Krab B.O.S.S. Backend API Documentation
+# 🦀 The Krusty Krab B.O.S.S. 
+## Backend API Documentation
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
