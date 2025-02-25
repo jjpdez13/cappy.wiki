@@ -222,20 +222,25 @@ Creates a new user, logs them in as the current user, and returns the current us
     }
     ```
 ---
-Here’s the backend routes documentation for Full CRUD operations on Menu (and Items) and Orders:
+Here’s your Krusty Krab B.O.S.S. Backend API Documentation formatted exactly like the authentication section you provided, but for Full CRUD operations on Menu, Menu Items, and Orders.
 
-📌 Backend Routes Documentation (Full CRUD Only)
+🦀 The Krusty Krab B.O.S.S. Backend API Documentation
 
-Base URL: /api
+MENU ROUTES
 
-1️⃣ Menu Routes
+Get All Menu Categories
 
-Manage the restaurant’s menu categories and items.
-
-📍 Get All Menu Categories
-	•	Endpoint: GET /menu
-	•	Description: Retrieves all menu categories.
-	•	Response Example:
+Returns all menu categories available in the system.
+	•	Require Authentication: true
+	•	Request
+	•	Method: GET
+	•	Route path: /api/menu
+	•	Body: none
+	•	Successful Response
+	•	Status Code: 200
+	•	Headers:
+	•	Content-Type: application/json
+	•	Body:
 
 [
   {
@@ -250,12 +255,19 @@ Manage the restaurant’s menu categories and items.
   }
 ]
 
+Get a Single Menu Category
 
-
-📍 Get Single Menu Category
-	•	Endpoint: GET /menu/{id}
-	•	Description: Retrieves details of a specific menu category.
-	•	Response Example:
+Returns details of a specific menu category.
+	•	Require Authentication: true
+	•	Request
+	•	Method: GET
+	•	Route path: /api/menu/{id}
+	•	Body: none
+	•	Successful Response
+	•	Status Code: 200
+	•	Headers:
+	•	Content-Type: application/json
+	•	Body:
 
 {
   "id": 1,
@@ -264,11 +276,25 @@ Manage the restaurant’s menu categories and items.
 }
 
 
+	•	Error Response: Menu Not Found
+	•	Status Code: 404
+	•	Body:
 
-📍 Create a New Menu Category
-	•	Endpoint: POST /menu
-	•	Description: Adds a new menu category.
-	•	Request Body Example:
+{
+  "message": "Menu category not found"
+}
+
+Create a New Menu Category
+
+Adds a new menu category to the system.
+	•	Require Authentication: true
+	•	Require Proper Authorization: Admin role
+	•	Request
+	•	Method: POST
+	•	Route path: /api/menu
+	•	Headers:
+	•	Content-Type: application/json
+	•	Body:
 
 {
   "name": "Specials",
@@ -276,7 +302,9 @@ Manage the restaurant’s menu categories and items.
 }
 
 
-	•	Response Example:
+	•	Successful Response
+	•	Status Code: 201
+	•	Body:
 
 {
   "id": 3,
@@ -284,12 +312,15 @@ Manage the restaurant’s menu categories and items.
   "description": "Limited time items"
 }
 
+Update a Menu Category
 
-
-📍 Update a Menu Category
-	•	Endpoint: PUT /menu/{id}
-	•	Description: Updates an existing menu category.
-	•	Request Body Example:
+Updates details of an existing menu category.
+	•	Require Authentication: true
+	•	Require Proper Authorization: Admin role
+	•	Request
+	•	Method: PUT
+	•	Route path: /api/menu/{id}
+	•	Body:
 
 {
   "name": "Signature Burgers",
@@ -297,7 +328,9 @@ Manage the restaurant’s menu categories and items.
 }
 
 
-	•	Response Example:
+	•	Successful Response
+	•	Status Code: 200
+	•	Body:
 
 {
   "id": 1,
@@ -305,23 +338,32 @@ Manage the restaurant’s menu categories and items.
   "description": "Exclusive burger selection"
 }
 
+Delete a Menu Category
 
+Removes a menu category from the system.
+	•	Require Authentication: true
+	•	Require Proper Authorization: Admin role
+	•	Request
+	•	Method: DELETE
+	•	Route path: /api/menu/{id}
+	•	Successful Response
+	•	Status Code: 200
+	•	Body:
 
-📍 Delete a Menu Category
-	•	Endpoint: DELETE /menu/{id}
-	•	Description: Deletes a menu category.
-	•	Response Example:
+{
+  "message": "Menu category deleted successfully"
+}
 
-{ "message": "Menu category deleted successfully" }
+MENU ITEMS ROUTES
 
-2️⃣ Menu Items Routes
+Get All Menu Items
 
-Manage individual menu items within categories.
-
-📍 Get All Menu Items
-	•	Endpoint: GET /menu-items
-	•	Description: Retrieves all menu items.
-	•	Response Example:
+Returns a list of all individual menu items.
+	•	Require Authentication: true
+	•	Request
+	•	Method: GET
+	•	Route path: /api/menu-items
+	•	Successful Response
 
 [
   {
@@ -340,87 +382,16 @@ Manage individual menu items within categories.
   }
 ]
 
+ORDERS ROUTES
 
+Get All Orders
 
-📍 Get Single Menu Item
-	•	Endpoint: GET /menu-items/{id}
-	•	Description: Retrieves details of a specific menu item.
-	•	Response Example:
-
-{
-  "id": 1,
-  "menu_id": 1,
-  "name": "Krabby Patty",
-  "quantity": 1,
-  "is_active": true
-}
-
-
-
-📍 Create a New Menu Item
-	•	Endpoint: POST /menu-items
-	•	Description: Adds a new menu item to a category.
-	•	Request Body Example:
-
-{
-  "menu_id": 1,
-  "name": "Deluxe Krabby Patty",
-  "quantity": 1,
-  "is_active": true
-}
-
-
-	•	Response Example:
-
-{
-  "id": 3,
-  "menu_id": 1,
-  "name": "Deluxe Krabby Patty",
-  "quantity": 1,
-  "is_active": true
-}
-
-
-
-📍 Update a Menu Item
-	•	Endpoint: PUT /menu-items/{id}
-	•	Description: Updates an existing menu item.
-	•	Request Body Example:
-
-{
-  "name": "Super Krabby Patty",
-  "quantity": 1,
-  "is_active": false
-}
-
-
-	•	Response Example:
-
-{
-  "id": 1,
-  "menu_id": 1,
-  "name": "Super Krabby Patty",
-  "quantity": 1,
-  "is_active": false
-}
-
-
-
-📍 Delete a Menu Item
-	•	Endpoint: DELETE /menu-items/{id}
-	•	Description: Deletes a menu item.
-	•	Response Example:
-
-{ "message": "Menu item deleted successfully" }
-
-3️⃣ Orders Routes
-
-Manage customer orders and their items.
-
-📍 Get All Orders
-	•	Endpoint: GET /orders
-	•	Description: Retrieves all orders.
-	•	Response Example:
+Retrieves all customer orders.
+	•	Require Authentication: true
+	•	Request
+	•	Method: GET
+	•	Route path: /api/orders
+	•	Successful Response
 
 [
   {
@@ -433,12 +404,14 @@ Manage customer orders and their items.
   }
 ]
 
+Get Single Order
 
-
-📍 Get Single Order
-	•	Endpoint: GET /orders/{id}
-	•	Description: Retrieves details of a specific order.
-	•	Response Example:
+Retrieves details of a specific order.
+	•	Require Authentication: true
+	•	Request
+	•	Method: GET
+	•	Route path: /api/orders/{id}
+	•	Successful Response
 
 {
   "id": 1,
@@ -449,12 +422,14 @@ Manage customer orders and their items.
   "order_date": "2025-02-25T12:00:00Z"
 }
 
+Create a New Order
 
-
-📍 Create a New Order
-	•	Endpoint: POST /orders
-	•	Description: Adds a new order.
-	•	Request Body Example:
+Creates a new order in the system.
+	•	Require Authentication: true
+	•	Request
+	•	Method: POST
+	•	Route path: /api/orders
+	•	Body:
 
 {
   "employee_id": 2,
@@ -464,7 +439,7 @@ Manage customer orders and their items.
 }
 
 
-	•	Response Example:
+	•	Successful Response
 
 {
   "id": 5,
@@ -474,19 +449,21 @@ Manage customer orders and their items.
   "total_price": 12.99
 }
 
+Update an Order
 
-
-📍 Update an Order
-	•	Endpoint: PUT /orders/{id}
-	•	Description: Updates an existing order (e.g., change status).
-	•	Request Body Example:
+Updates an existing order (e.g., change status).
+	•	Require Authentication: true
+	•	Request
+	•	Method: PUT
+	•	Route path: /api/orders/{id}
+	•	Body:
 
 {
   "status": "completed"
 }
 
 
-	•	Response Example:
+	•	Successful Response
 
 {
   "id": 1,
@@ -496,11 +473,16 @@ Manage customer orders and their items.
   "total_price": 9.99
 }
 
-
-
 Delete an Order
-	•	Endpoint: DELETE /orders/{id}
-	•	Description: Deletes an order.
-	•	Response Example:
 
-{ "message": "Order deleted successfully" }
+Deletes an order from the system.
+	•	Require Authentication: true
+	•	Require Proper Authorization: Admin or Manager role
+	•	Request
+	•	Method: DELETE
+	•	Route path: /api/orders/{id}
+	•	Successful Response
+
+{
+  "message": "Order deleted successfully"
+}
