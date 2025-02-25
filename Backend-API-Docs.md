@@ -1,4 +1,4 @@
-# The Krusty Krab B.O.S.S. Backend API Documentation
+# 🦀 The Krusty Krab B.O.S.S. Backend API Documentation
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
@@ -222,267 +222,134 @@ Creates a new user, logs them in as the current user, and returns the current us
     }
     ```
 ---
-Here’s your Krusty Krab B.O.S.S. Backend API Documentation formatted exactly like the authentication section you provided, but for Full CRUD operations on Menu, Menu Items, and Orders.
+# 🦀 The Krusty Krab B.O.S.S. Backend API Documentation
 
-🦀 The Krusty Krab B.O.S.S. Backend API Documentation
+---
 
-MENU ROUTES
+## **MENU ROUTES**
 
-Get All Menu Categories
+### **Get All Menu Categories**
 
 Returns all menu categories available in the system.
-	•	Require Authentication: true
-	•	Request
-	•	Method: GET
-	•	Route path: /api/menu
-	•	Body: none
-	•	Successful Response
-	•	Status Code: 200
-	•	Headers:
-	•	Content-Type: application/json
-	•	Body:
 
-[
-  {
-    "id": 1,
-    "name": "Burgers",
-    "description": "Tasty underwater burgers"
-  },
-  {
-    "id": 2,
-    "name": "Drinks",
-    "description": "Refreshing beverages"
-  }
-]
+* **Require Authentication:** true  
+* **Request**
+  * **Method:** `GET`
+  * **Route path:** `/api/menu`
+  * **Body:** none  
 
-Get a Single Menu Category
+* **Successful Response**
+  * **Status Code:** `200`
+  * **Headers:**
+    * `Content-Type: application/json`
+  * **Body:**
+    ```json
+    [
+      {
+        "id": 1,
+        "name": "Burgers",
+        "description": "Tasty underwater burgers"
+      },
+      {
+        "id": 2,
+        "name": "Drinks",
+        "description": "Refreshing beverages"
+      }
+    ]
+    ```
+
+---
+
+### **Get a Single Menu Category**
 
 Returns details of a specific menu category.
-	•	Require Authentication: true
-	•	Request
-	•	Method: GET
-	•	Route path: /api/menu/{id}
-	•	Body: none
-	•	Successful Response
-	•	Status Code: 200
-	•	Headers:
-	•	Content-Type: application/json
-	•	Body:
 
-{
-  "id": 1,
-  "name": "Burgers",
-  "description": "Tasty underwater burgers"
-}
+* **Require Authentication:** true  
+* **Request**
+  * **Method:** `GET`
+  * **Route path:** `/api/menu/{id}`
+  * **Body:** none  
 
+* **Successful Response**
+  * **Status Code:** `200`
+  * **Headers:**
+    * `Content-Type: application/json`
+  * **Body:**
+    ```json
+    {
+      "id": 1,
+      "name": "Burgers",
+      "description": "Tasty underwater burgers"
+    }
+    ```
 
-	•	Error Response: Menu Not Found
-	•	Status Code: 404
-	•	Body:
+* **Error Response: Menu Not Found**
+  * **Status Code:** `404`
+  * **Body:**
+    ```json
+    {
+      "message": "Menu category not found"
+    }
+    ```
 
-{
-  "message": "Menu category not found"
-}
+---
 
-Create a New Menu Category
+### **Create a New Menu Category**
 
 Adds a new menu category to the system.
-	•	Require Authentication: true
-	•	Require Proper Authorization: Admin role
-	•	Request
-	•	Method: POST
-	•	Route path: /api/menu
-	•	Headers:
-	•	Content-Type: application/json
-	•	Body:
 
-{
-  "name": "Specials",
-  "description": "Limited time items"
-}
+* **Require Authentication:** true  
+* **Require Proper Authorization:** Admin role  
+* **Request**
+  * **Method:** `POST`
+  * **Route path:** `/api/menu`
+  * **Headers:**
+    * `Content-Type: application/json`
+  * **Body:**
+    ```json
+    {
+      "name": "Specials",
+      "description": "Limited time items"
+    }
+    ```
 
+* **Successful Response**
+  * **Status Code:** `201`
+  * **Body:**
+    ```json
+    {
+      "id": 3,
+      "name": "Specials",
+      "description": "Limited time items"
+    }
+    ```
 
-	•	Successful Response
-	•	Status Code: 201
-	•	Body:
+---
 
-{
-  "id": 3,
-  "name": "Specials",
-  "description": "Limited time items"
-}
-
-Update a Menu Category
+### **Update a Menu Category**
 
 Updates details of an existing menu category.
-	•	Require Authentication: true
-	•	Require Proper Authorization: Admin role
-	•	Request
-	•	Method: PUT
-	•	Route path: /api/menu/{id}
-	•	Body:
 
-{
-  "name": "Signature Burgers",
-  "description": "Exclusive burger selection"
-}
+* **Require Authentication:** true  
+* **Require Proper Authorization:** Admin role  
+* **Request**
+  * **Method:** `PUT`
+  * **Route path:** `/api/menu/{id}`
+  * **Body:**
+    ```json
+    {
+      "name": "Signature Burgers",
+      "description": "Exclusive burger selection"
+    }
+    ```
 
-
-	•	Successful Response
-	•	Status Code: 200
-	•	Body:
-
-{
-  "id": 1,
-  "name": "Signature Burgers",
-  "description": "Exclusive burger selection"
-}
-
-Delete a Menu Category
-
-Removes a menu category from the system.
-	•	Require Authentication: true
-	•	Require Proper Authorization: Admin role
-	•	Request
-	•	Method: DELETE
-	•	Route path: /api/menu/{id}
-	•	Successful Response
-	•	Status Code: 200
-	•	Body:
-
-{
-  "message": "Menu category deleted successfully"
-}
-
-MENU ITEMS ROUTES
-
-Get All Menu Items
-
-Returns a list of all individual menu items.
-	•	Require Authentication: true
-	•	Request
-	•	Method: GET
-	•	Route path: /api/menu-items
-	•	Successful Response
-
-[
-  {
-    "id": 1,
-    "menu_id": 1,
-    "name": "Krabby Patty",
-    "quantity": 1,
-    "is_active": true
-  },
-  {
-    "id": 2,
-    "menu_id": 2,
-    "name": "Kelp Shake",
-    "quantity": 1,
-    "is_active": true
-  }
-]
-
-ORDERS ROUTES
-
-Get All Orders
-
-Retrieves all customer orders.
-	•	Require Authentication: true
-	•	Request
-	•	Method: GET
-	•	Route path: /api/orders
-	•	Successful Response
-
-[
-  {
-    "id": 1,
-    "employee_id": 2,
-    "krustomer_name": "Krustomer",
-    "status": "pending",
-    "total_price": 9.99,
-    "order_date": "2025-02-25T12:00:00Z"
-  }
-]
-
-Get Single Order
-
-Retrieves details of a specific order.
-	•	Require Authentication: true
-	•	Request
-	•	Method: GET
-	•	Route path: /api/orders/{id}
-	•	Successful Response
-
-{
-  "id": 1,
-  "employee_id": 2,
-  "krustomer_name": "Krustomer",
-  "status": "pending",
-  "total_price": 9.99,
-  "order_date": "2025-02-25T12:00:00Z"
-}
-
-Create a New Order
-
-Creates a new order in the system.
-	•	Require Authentication: true
-	•	Request
-	•	Method: POST
-	•	Route path: /api/orders
-	•	Body:
-
-{
-  "employee_id": 2,
-  "krustomer_name": "Krustomer",
-  "status": "pending",
-  "total_price": 12.99
-}
-
-
-	•	Successful Response
-
-{
-  "id": 5,
-  "employee_id": 2,
-  "krustomer_name": "Krustomer",
-  "status": "pending",
-  "total_price": 12.99
-}
-
-Update an Order
-
-Updates an existing order (e.g., change status).
-	•	Require Authentication: true
-	•	Request
-	•	Method: PUT
-	•	Route path: /api/orders/{id}
-	•	Body:
-
-{
-  "status": "completed"
-}
-
-
-	•	Successful Response
-
-{
-  "id": 1,
-  "employee_id": 2,
-  "krustomer_name": "Krustomer",
-  "status": "completed",
-  "total_price": 9.99
-}
-
-Delete an Order
-
-Deletes an order from the system.
-	•	Require Authentication: true
-	•	Require Proper Authorization: Admin or Manager role
-	•	Request
-	•	Method: DELETE
-	•	Route path: /api/orders/{id}
-	•	Successful Response
-
-{
-  "message": "Order deleted successfully"
-}
+* **Successful Response**
+  * **Status Code:** `200`
+  * **Body:**
+    ```json
+    {
+      "id": 1,
+      "name": "Signature Burgers",
+      "description": "Exclusive burger selection"
+    }
+    
