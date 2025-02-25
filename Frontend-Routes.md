@@ -1,5 +1,5 @@
 #  🦀 The Krusty Krab B.O.S.S.
-## Frontend API
+## Frontend Routes
 
 | Method | Route                | Description                                        |
 |--------|----------------------|----------------------------------------------------|
