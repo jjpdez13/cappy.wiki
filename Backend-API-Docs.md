@@ -222,774 +222,285 @@ Creates a new user, logs them in as the current user, and returns the current us
     }
     ```
 ---
+Here’s the backend routes documentation for Full CRUD operations on Menu (and Items) and Orders:
 
-## PAYMENT ROUTES
+📌 Backend Routes Documentation (Full CRUD Only)
 
-### Get All Payments
+Base URL: /api
 
-Returns all payments for the logged-in user, (only Mr. Krabs should be authorized for this page).
+1️⃣ Menu Routes
 
-* **Require Authentication**: true
-* **Require Authorization**: true
-* **Request**  
-  - **Method**: GET  
-  - **Route path**: `/api/users/1/expenses` 
-  - **Body**: None  
+Manage the restaurant’s menu categories and items.
 
-#### Successful Response
+📍 Get All Menu Categories
+	•	Endpoint: GET /menu
+	•	Description: Retrieves all menu categories.
+	•	Response Example:
 
-- **Status Code**: `200`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
-
-    ```json
-    {
-      "Owes Expenses": [
-          {
-            "amount": 10000.0,
-            "createdBy": 1,
-            "description": "meats",
-            "id": 1,
-            "company": "Neptune's Cuts",
-            "settled": false,
-            "userId": 3
-        },
-        {
-            "amount": 45.0,
-            "createdBy": 1,
-            "description": "AYCE dinner with friends",
-            "id": 1,
-            "participants": [
-                "marnie",
-                "bobbie"
-            ],
-            "settled": false,
-            "userId": 3
-        }
-      ]
-    }
-    ```
-
-### Create a Payment to a vendor
-
-Creates a new payment using `company`.
-
-- **Require Authentication**: true  
-- **Require Proper Authorization**: Only Mr. Krabs can create payments.  
-- **Request**  
-  - **Method**: `POST`  
-  - **Route path**: `/api/expenses`  
-  - **Headers**:  
-    - `Content-Type: application/json`  
-  - **Body**:  
-
-    ```json
-    {
-      "description": "Lunch at café",
-      "amount": 25.00,
-      "participants": ["username1", "username2"]
-    }
-    ```
-
----
-
-#### Successful Response
-
-- **Status Code**: `201`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
-
-  ```json
+[
+  {
+    "id": 1,
+    "name": "Burgers",
+    "description": "Tasty underwater burgers"
+  },
   {
     "id": 2,
-    "description": "Lunch at café",
-    "amount": 25.00,
-    "settled": false,
-    "createdBy": "john_doe",
-    "participants": [
-      {
-        "username": "username1",
-        "settled": false
-      },
-      {
-        "username": "username2",
-        "settled": false
-      }
-    ]
+    "name": "Drinks",
+    "description": "Refreshing beverages"
   }
-Error Response: Participant Not Found
-Status Code: 404
+]
 
-Headers:
 
-Content-Type: application/json
-Body:
 
-```json
-
-{
-  "message": "Participant not found"
-}
-```
-Error Response: Validation Errors
-Status Code: 400
-
-Headers:
-
-Content-Type: application/json
-Body:
-
-```json
+📍 Get Single Menu Category
+	•	Endpoint: GET /menu/{id}
+	•	Description: Retrieves details of a specific menu category.
+	•	Response Example:
 
 {
-  "message": "Validation error",
-  "errors": {
-    "description": "Description is required",
-    "amount": "Amount must be a positive number",
-    "participants": "At least one participant is required"
-  }
+  "id": 1,
+  "name": "Burgers",
+  "description": "Tasty underwater burgers"
 }
-```
 
-### Delete an Expense
 
-Deletes a specific expense created by the current user.
 
-* **Require Authentication**: true  
-* **Require Proper Authorization**: Only the user who created the expense can delete it.  
-* **Request**  
-  - **Method**: DELETE  
-  - **Route Path**: `/api/expenses/:id`  
-  - **Body**: None  
+📍 Create a New Menu Category
+	•	Endpoint: POST /menu
+	•	Description: Adds a new menu category.
+	•	Request Body Example:
 
-#### Successful Response
-
-- **Status Code**: `200`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
-
-    ```json
-    {
-      "message": "Expense deleted successfully"
-    }
-    ```
-
-#### Error Responses
-
-1. **Expense Not Found**  
-   - **Status Code**: `404`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Expense couldn't be found"
-    }
-    ```
-
----
-
-### Settle an Expense
-
-Marks a specific expense as settled by all participants.
-
-* **Require Authentication**: true  
-* **Require Proper Authorization**: Only the creator of the expense or a participant can settle it.  
-* **Request**  
-  - **Method**: PUT  
-  - **Route Path**: `/api/expenses/:id/settle`  
-  - **Headers**:  
-    - `Content-Type: application/json`  
-  - **Body**:  
-
-    ```json
-    {
-      "settled": true
-    }
-    ```
-
-#### Successful Response
-
-- **Status Code**: `200`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
-
-    ```json
-    {
-      "id": 1,
-      "description": "Dinner with friends",
-      "amount": 50.00,
-      "settled": true,
-      "createdBy": 1,
-      "createdAt": "2025-01-18T12:30:00"
-      "participants": [
-        {
-          "username": "username1",
-          "settled": true
-        },
-        {
-          "username": "username2",
-          "settled": true
-        }
-      ],
-      "updatedAt": "2025-01-23T15:30:00"
-    }
-    ```
-
-#### Error Responses
-
-1. **Expense Not Found**  
-   - **Status Code**: `404`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Expense couldn't be found"
-    }
-    ```
-
-2. **Expense Already Settled**  
-   - **Status Code**: `400`  
-   - **Body**:  
-
-    ```json
-    {
-      "message": "Expense is already settled"
-    }
-    ```
----
-
-## COMMENT ROUTES
-
-### Get All Comments for an Expense
-
-Returns all comments for a specific expense.
-
-* Require Authentication: true
-* Require Proper Authorization: true
-* Request
-  * Method: GET
-  * Route path: `/api/expenses/:id/comments`
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-```json
-    {
-    "comments": [
-        {
-            "comment_text": "*showers with praise*",
-            "created_at": "2025-01-29T17:39:06.723039",
-            "expense_id": 7,
-            "id": 10,
-            "updated_at": "2025-01-29T17:39:06.723060",
-            "user_id": 1
-        },
-        {
-            "comment_text": "That's what she said.",
-            "created_at": "2025-01-29T17:39:06.723039",
-            "expense_id": 7,
-            "id": 14,
-            "updated_at": "2025-01-29T17:39:06.723060",
-            "user_id": 2
-        }
-    ],
-    "current_page": 1,
-    "pages": 1,
-    "total": 2
-}
-```
-
-* Error Response: Expense not found
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "error": "Expense not found"
-    }
-    ```
-
-### Add a Comment to an Expense
-
-Allows a user to add a comment to an expense.
-
-* Require Authentication: true
-* Require Proper Authorization: Only participants of the expense can comment.
-* Request
-  * Method: POST
-  * Route path: `/api/expenses/:id/comments`
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "comment_text": "This is AWESOME!"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 201
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
 {
-    "comment": {
-        "comment_text": "This is AWESOME!",
-        "created_at": "2025-01-31T17:07:09.367363",
-        "expense_id": 3,
-        "id": 15,
-        "updated_at": "2025-01-31T17:07:09.367376",
-        "user_id": 3
-    }
+  "name": "Specials",
+  "description": "Limited time items"
 }
-    ```
-
-* Error Response: Validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "error": "Content cannot be empty"
-    }
-    ```
-
----
-
-## PAYMENT ROUTES
-
-### Get All Payments for an Expense
-
-Returns all payments associated with a specific expense.
-
-* Require Authentication: true
-* Require Authorization: true
-* Request
-  * Method: GET
-  * Route path: `/api/expenses/:id/payments`
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Payments": [
-        {
-          "id": 1,
-          "expense": {
-                        "expenseId": 1,
-                        "description": "Dinner with friends", 
-                        "amount": 25.00, 
-                        "settled": false,
-                        "created_by": 1, 
-                        "created_at": 2025-01-23T13:00:00, 
-                      },
-          "user": {
-                       "userId": 1,
-                       "firstName": "Billy",
-                       "lastName": "Bob",
-                       "email": "booleen@booleen.net",
-                       "username": "booleenpapi101"
-                    }
-          "amount": 25.00,
-          "paidAt": "2025-01-23T15:00:00"
-        }
-      ]
-    }
-    ```
-
-* Error Response: Expense not found
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Expense couldn't be found"
-    }
-    ```
 
 
-### Add a Payment to an Expense
+	•	Response Example:
 
-Allows a user to record a payment made toward an expense.
+{
+  "id": 3,
+  "name": "Specials",
+  "description": "Limited time items"
+}
 
-* Require Authentication: true
-* Require Proper Authorization: Only participants of the expense can record payments.
-* Request
-  * Method: POST
-  * Route path: `/api/expenses/:id/payments`
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "username": "username10"
-    }
-    ```
 
-* Successful Response
-  * Status Code: 201
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+📍 Update a Menu Category
+	•	Endpoint: PUT /menu/{id}
+	•	Description: Updates an existing menu category.
+	•	Request Body Example:
 
-    ```json
-    {
-      "id": 5,
-        "expense": {
-                        "expenseId": 1,
-                        "description": "Gassing up the homies", 
-                        "amount": 30.00, 
-                        "settled": false,
-                        "created_by": 1, 
-                        "created_at": 2025-01-23T13:00:00, 
-                      },
-          "user": {
-                       "userId": 1,
-                       "firstName": "Joe",
-                       "lastName": "John",
-                       "email": "booleen@booleen.net",
-                       "username": "booleenpapi101"
-                    }
-      "amount": 30.00,
-      "paidAt": "2025-01-23T15:30:00"
-    }
-    ```
+{
+  "name": "Signature Burgers",
+  "description": "Exclusive burger selection"
+}
 
-* Error Response: Validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "message": "Validation error",
-      "errors": {
-        "amount": "Payment amount must be the split amount"
-      }
-    }
-    ```
+	•	Response Example:
 
-* Error Response: Expense not found
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+{
+  "id": 1,
+  "name": "Signature Burgers",
+  "description": "Exclusive burger selection"
+}
 
-    ```json
-    {
-      "message": "Expense couldn't be found"
-    }
-    ```
-  
----
 
-## Get All Payments of the Current User
 
-Returns all payments made by the logged-in user, providing a detailed payment history.
+📍 Delete a Menu Category
+	•	Endpoint: DELETE /menu/{id}
+	•	Description: Deletes a menu category.
+	•	Response Example:
 
-- **Require Authentication**: true  
-- **Require Authorization**: true  
-- **Request**  
-  - **Method**: `GET`  
-  - **Route path**: `/api/payments`  
-  - **Body**: None  
+{ "message": "Menu category deleted successfully" }
 
----
+2️⃣ Menu Items Routes
 
-### Successful Response
+Manage individual menu items within categories.
 
-- **Status Code**: `200`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
+📍 Get All Menu Items
+	•	Endpoint: GET /menu-items
+	•	Description: Retrieves all menu items.
+	•	Response Example:
 
-  ```json
+[
   {
-    "Payments": [
-      {
-        "id": 1,
-           "expense": {
-                        "expenseId": 1,
-                        "description": "Making questionable decisions", 
-                        "amount": 100.00, 
-                        "settled": false,
-                        "created_by": 1, 
-                        "created_at": 2025-01-23T13:00:00, 
-                      },
-           "user": {
-                       "userId": 1,
-                       "firstName": "Ben",
-                       "lastName": "Ji",
-                       "email": "benji@hotmail.net",
-                       "username": "benjiiscool"
-                    }
-        "amount": 100.00,
-        "paidAt": "2025-01-23T14:00:00",
-        "participants": [username1, username2]
-      }
-    ]
+    "id": 1,
+    "menu_id": 1,
+    "name": "Krabby Patty",
+    "quantity": 1,
+    "is_active": true
+  },
+  {
+    "id": 2,
+    "menu_id": 2,
+    "name": "Kelp Shake",
+    "quantity": 1,
+    "is_active": true
   }
+]
 
-Error Response: Payments Not Found
-Status Code: 404
 
-Headers:
 
-Content-Type: application/json
-Body:
-
-```json
+📍 Get Single Menu Item
+	•	Endpoint: GET /menu-items/{id}
+	•	Description: Retrieves details of a specific menu item.
+	•	Response Example:
 
 {
-  "message": "No payments found for the current user"
+  "id": 1,
+  "menu_id": 1,
+  "name": "Krabby Patty",
+  "quantity": 1,
+  "is_active": true
 }
-```
 
----
 
-## FRIENDS ROUTES
 
-### Get All Friends
+📍 Create a New Menu Item
+	•	Endpoint: POST /menu-items
+	•	Description: Adds a new menu item to a category.
+	•	Request Body Example:
 
-Returns a list of all friends for the logged-in user.
+{
+  "menu_id": 1,
+  "name": "Deluxe Krabby Patty",
+  "quantity": 1,
+  "is_active": true
+}
 
-* **Require Authentication**: true  
-* **Request**  
-  - **Method**: GET  
-  - **Route Path**: `/api/users/current/friends`
-  - **Body**: None  
 
-#### Successful Response
+	•	Response Example:
 
-- **Status Code**: `200`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
+{
+  "id": 3,
+  "menu_id": 1,
+  "name": "Deluxe Krabby Patty",
+  "quantity": 1,
+  "is_active": true
+}
 
-    ```json
-    {
-      "Friends": {
-        userId: {
-                "id": 1,
-                "firstName": "Alice",
-                "lastName": "Johnson",
-                "email": "alice.johnson@example.com",
-                "username": "alicej"
-               },
-        friendId: [ 
-               {
-                "id": 2,
-                "firstName": "Bob",
-                "lastName": "Smith",
-                "email": "bob.smith@example.com",
-                "username": "bobsmith"
-                "createdAt": "2025-01-02T14:00:00"
-               },
-               {
-                "id": 5,
-                "firstName": "Dan",
-                "lastName": "Speed",
-                "email": "dan.speeeeeee@aol.org",
-                "username": "dandaman8008"
-                "createdAt": "2025-01-04T14:00:00"
-               }
-      ]
-    }
-    ```
 
----
 
-### Add a Friend
+📍 Update a Menu Item
+	•	Endpoint: PUT /menu-items/{id}
+	•	Description: Updates an existing menu item.
+	•	Request Body Example:
 
-Sends a friend request to add a friend.
+{
+  "name": "Super Krabby Patty",
+  "quantity": 1,
+  "is_active": false
+}
 
-* **Require Authentication**: true
-* **Require Authorization**: true  
-* **Request**  
-  - **Method**: POST  
-  - **Route Path**: `/api/friends`  
-  - **Headers**:  
-    - `Content-Type: application/json`  
-  - **Body**:  
 
-    ```json
-    {
-      "username": "ayase<3"
-    }
-    ```
+	•	Response Example:
 
-#### Successful Response
+{
+  "id": 1,
+  "menu_id": 1,
+  "name": "Super Krabby Patty",
+  "quantity": 1,
+  "is_active": false
+}
 
-- **Status Code**: `201`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
 
-    ```json
-    {
-      "message": "Friend request sent successfully"
-    }
-    ```
 
-#### Error Responses
+📍 Delete a Menu Item
+	•	Endpoint: DELETE /menu-items/{id}
+	•	Description: Deletes a menu item.
+	•	Response Example:
 
-1. **Friend Already Added**  
-   - **Status Code**: `400`  
-   - **Body**:  
+{ "message": "Menu item deleted successfully" }
 
-    ```json
-    {
-      "message": "User is already your friend"
-    }
-    ```
+3️⃣ Orders Routes
 
-2. **User Not Found**  
-   - **Status Code**: `404`  
-   - **Body**:  
+Manage customer orders and their items.
 
-    ```json
-    {
-      "message": "User not found"
-    }
-    ```
+📍 Get All Orders
+	•	Endpoint: GET /orders
+	•	Description: Retrieves all orders.
+	•	Response Example:
 
----
+[
+  {
+    "id": 1,
+    "employee_id": 2,
+    "krustomer_name": "Krustomer",
+    "status": "pending",
+    "total_price": 9.99,
+    "order_date": "2025-02-25T12:00:00Z"
+  }
+]
 
-### Accept a Friend Request
 
-Accepts a pending friend request.
 
-* **Require Authentication**: true  
-* **Require Authorization**: true  
-* **Request**  
-  - **Method**: PUT  
-  - **Route Path**: `/api/friends`
-  - **Body**: None  
+📍 Get Single Order
+	•	Endpoint: GET /orders/{id}
+	•	Description: Retrieves details of a specific order.
+	•	Response Example:
 
-#### Successful Response
+{
+  "id": 1,
+  "employee_id": 2,
+  "krustomer_name": "Krustomer",
+  "status": "pending",
+  "total_price": 9.99,
+  "order_date": "2025-02-25T12:00:00Z"
+}
 
-- **Status Code**: `200`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
 
-    ```json
-    {
-      "message": "Friend request accepted"
-    }
-    ```
 
-#### Error Responses
+📍 Create a New Order
+	•	Endpoint: POST /orders
+	•	Description: Adds a new order.
+	•	Request Body Example:
 
-1. **Friend Request Not Found**  
-   - **Status Code**: `404`  
-   - **Body**:  
+{
+  "employee_id": 2,
+  "krustomer_name": "Krustomer",
+  "status": "pending",
+  "total_price": 12.99
+}
 
-    ```json
-    {
-      "message": "Friend request not found"
-    }
-    ```
 
----
+	•	Response Example:
 
-### Remove a Friend
+{
+  "id": 5,
+  "employee_id": 2,
+  "krustomer_name": "Krustomer",
+  "status": "pending",
+  "total_price": 12.99
+}
 
-Removes a friend from the logged-in user's friend list.
 
-* **Require Authentication**: true
-* **Require Authorization**: true
-* **Request**  
-  - **Method**: DELETE  
-  - **Route Path**: `/api/friends/:id`  
-  - **Body**: None  
 
-#### Successful Response
+📍 Update an Order
+	•	Endpoint: PUT /orders/{id}
+	•	Description: Updates an existing order (e.g., change status).
+	•	Request Body Example:
 
-- **Status Code**: `200`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
+{
+  "status": "completed"
+}
 
-    ```json
-    {
-      "message": "Friend removed"
-    }
-    ```
 
-#### Error Responses
+	•	Response Example:
 
-1. **Friend Not Found**  
-   - **Status Code**: `404`  
-   - **Body**:  
+{
+  "id": 1,
+  "employee_id": 2,
+  "krustomer_name": "Krustomer",
+  "status": "completed",
+  "total_price": 9.99
+}
 
-    ```json
-    {
-      "message": "Friend not found"
-    }
-    ```
 
----
 
-### Get All Pending Friend Requests
+Delete an Order
+	•	Endpoint: DELETE /orders/{id}
+	•	Description: Deletes an order.
+	•	Response Example:
 
-Returns a list of all pending friend requests for the logged-in user.
-
-* **Require Authentication**: true
-* **Require Authorization**: true
-* **Request**  
-  - **Method**: GET  
-  - **Route Path**: `/api/users/current/friends/requests`  
-  - **Body**: None  
-
-#### Successful Response
-
-- **Status Code**: `200`  
-- **Headers**:  
-  - `Content-Type: application/json`  
-- **Body**:  
-
-    ```json
-    {
-      "PendingRequests": [
-        userId: {
-          "id": 1,
-          "firstName": "Charlie",
-          "lastName": "Brown",
-          "email": "charlie.brown@example.com",
-          "username": "charlieb"
-        },
-        userId: {
-          "id": 2,
-          "firstName": "Dana",
-          "lastName": "White",
-          "email": "dana.white@example.com",
-          "username": "danawhite"
-        }
-      ]
-    }
-    ```
+{ "message": "Order deleted successfully" }
