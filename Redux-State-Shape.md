@@ -17,7 +17,7 @@
         "id": 1,
         "first_name": "Eugene",
         "last_name": "Krabs",
-        "role": admin
+        "role": admin,
         "email": "money.krabs@kk.io",
         "username": "MoneyKrab$",
         "created_at": "2025-01-23T12:00:00",
@@ -53,5 +53,6 @@
         "created_at": "2025-01-23T12:00:00",
         "updated_at": "2025-01-23T12:00:00"
        },
+      }
 }
 ```
