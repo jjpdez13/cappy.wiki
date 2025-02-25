@@ -21,7 +21,7 @@ ___
     * Update orders (from a pending status to a completed one)
     * Delete orders (hopefully never but sometimes people can't wait)
 
-  * Order Items
+  Order Items
     * Create order items (silly combo - silly patty, kelp fries, coral pop)
     * Read order items 
     * Update order items (pretty combo - pretty patty, coral fries, kelp shake)
