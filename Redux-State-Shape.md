@@ -1,4 +1,4 @@
-{
+`{
     "session": {
       "user": {
         "id": 1,
@@ -51,6 +51,5 @@
         "items": ["pretty patty", "kelp fries", "kelp shake"],
         "created_at": "2025-01-23T12:00:00",
         "updated_at": "2025-01-23T12:00:00"
-
-  },
- }
+       },
+}`
