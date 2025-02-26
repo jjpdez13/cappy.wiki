@@ -5,7 +5,7 @@
 |--------|----------------------|---------------------------------------------------|
 | GET    | `/`                  | Displays the Employee Sign Up page.               |
 | GET    | `/menu`              | Displays the menu categories.                     |
-| GET    | `/menu/:id`          | Displays details of a specific menu category.     |
+| GET    | `/menu-items`        | Displays details of a specific menu category.     |
 | POST   | `/menu`              | Adds a new menu category.                         |
 | PUT    | `/menu/:id`          | Updates an existing menu category.                |
 | DELETE | `/menu/:id`          | Deletes a menu category.                          |
