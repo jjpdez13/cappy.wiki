@@ -18,7 +18,3 @@
 | PUT    | `/orders/:id`        | Updates an existing order.                        |
 | DELETE | `/orders/:id`        | Cancels or deletes an order.                      |
 | GET    | `/order-items`       | Displays all order items.                         |
-| GET    | `/order-items/:id`   | Displays details of a specific order item.        |
-| POST   | `/order-items`       | Adds a new order item to an order.                |
-| PUT    | `/order-items/:id`   | Updates an existing order item.                   |
-| DELETE | `/order-items/:id`   | Removes an order item from an order.              |
