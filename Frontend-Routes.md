@@ -1,8 +1,9 @@
 #  🦀 The Krusty Krab B.O.S.S.
 ## Frontend Routes
 
-| Method | Route                | Description                                        |
-|--------|----------------------|----------------------------------------------------|
+| Method | Route                | Description                                       |
+|--------|----------------------|---------------------------------------------------|
+| GET    | `/`                  | Displays the Employee Sign Up page.               |
 | GET    | `/menu`              | Displays the menu categories.                     |
 | GET    | `/menu/:id`          | Displays details of a specific menu category.     |
 | POST   | `/menu`              | Adds a new menu category.                         |
