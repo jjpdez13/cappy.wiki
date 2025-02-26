@@ -13,8 +13,7 @@
 | POST   | `/menu-items`        | Adds a new menu item.                             |
 | DELETE | `/menu-items/:id`    | Deletes a menu item.                              |
 | GET    | `/orders`            | Displays a list of all orders' names and time.    |
-| GET    | `/order-items`       | Displays details of a specific order.             |
+| GET    | `/orders/:id`        | Displays details of a specific order.             |
 | POST   | `/orders/:id`        | Submits a new order.                              |
 | PUT    | `/orders/:id`        | Updates an existing order.                        |
 | DELETE | `/orders/:id`        | Cancels or deletes an order.                      |
-| GET    | `/order-items`       | Displays all order items.                         |
