@@ -9,7 +9,6 @@
 | POST   | `/menu`              | Adds a new menu category.                         |
 | PUT    | `/menu/:id`          | Updates an existing menu category.                |
 | DELETE | `/menu/:id`          | Deletes a menu category.                          |
-| GET    | `/menu-items/:id`    | Displays details of a specific menu item.         |
 | POST   | `/menu-items`        | Adds a new menu item.                             |
 | DELETE | `/menu-items/:id`    | Deletes a menu item.                              |
 | GET    | `/orders`            | Displays a list of all orders' names and time.    |
