@@ -29,6 +29,7 @@ ___
 ___
 
 * Supply Management
+
     * Create new supply items with name and quantity
     * Read current supply levels in a visual dashboard
     * Update existing supply name and quantity (e.g., after restock)
