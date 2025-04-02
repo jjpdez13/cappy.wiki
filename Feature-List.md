@@ -28,9 +28,15 @@ ___
     * Delete menu items (krustomer changed their mind post-payment but not completed status of order)
 ___
 
+* Supply Management
+    * Create new supply items with name and quantity
+    * Read current supply levels in a visual dashboard
+    * Update existing supply name and quantity (e.g., after restock)
+    * Delete supply items from the system
+___
+
 ## Features Coming Soon!
 * Employee Management
-* Supply Management
 * Expenses Management
 * Timecards and Employee Hours Management
 * Training and Certification Management
