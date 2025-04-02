@@ -31,6 +31,6 @@ ___
 ## Features Coming Soon!
 * Employee Management
 * Inventory Management
-* Vendor Payments
+* Expenses Management
 * Timecards and Employee Hours Management
 * Training and Certification Management
