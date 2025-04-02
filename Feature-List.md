@@ -30,7 +30,7 @@ ___
 
 ## Features Coming Soon!
 * Employee Management
-* Inventory Management
+* Supply Management
 * Expenses Management
 * Timecards and Employee Hours Management
 * Training and Certification Management
